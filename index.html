@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuga Hormiga — Frená el goteo diario que vacía tu sueldo</title>
+  <meta name="description" content="Sistema simple para registrar gastos hormiga en 2 segundos por WhatsApp, ordenarlos solo y recibir cada domingo tu cierre semanal con crítica constructiva. 7 días gratis, después $4.200/mes.">
+
+  <!-- Favicon SVG: Rostro frontal geométrico de la hormiga (escalable a app) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Cpath d='M22 20L12 10M42 20L52 10' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M20 22L32 18L44 22L48 36L32 48L16 36Z' fill='%231e293b' stroke='%23f8fafc' stroke-width='3' stroke-linejoin='round'/%3E%3Crect x='22' y='28' width='6' height='6' rx='1.5' fill='%23f59e0b'/%3E%3Crect x='36' y='28' width='6' height='6' rx='1.5' fill='%23f59e0b'/%3E%3Cpath d='M24 44L30 52L32 49L34 52L40 44' stroke='%23f8fafc' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#0b1120',      // Azul noche / carbón profundo
+              card: '#111827',    // Superficie elevada
+              border: '#1f2937',  // Bordes sutiles
+              emerald: '#10b981', // Freno / ahorro / CTA
+              emeraldDark: '#059669',
+              coral: '#f59e0b',   // Alerta / fuga / goteo (ámbar)
+              danger: '#fb7185',  // Coral suave para subas/fugas altas
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos finos para el range slider (fijación rápida de precio) */
+    input[type="range"].fuga-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #1f2937;
+      outline: none;
+    }
+    input[type="range"].fuga-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid #0b1120;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].fuga-slider::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+    }
+    input[type="range"].fuga-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f59e0b;
+      border: 3px solid #0b1120;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-slate-100 font-sans antialiased selection:bg-brand-emerald selection:text-slate-950">
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+  <header class="sticky top-0 z-50 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo SVG + Nombre -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center shadow-inner group-hover:border-brand-emerald/60 transition">
+          <!-- Isotipo geométrico frontal de hormiga -->
+          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Fuga Hormiga">
+            <!-- Antenas en V -->
+            <path d="M22 20L11 9M42 20L53 9" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+            <!-- Cabeza angular -->
+            <path d="M19 22L32 17L45 22L49 36L32 49L15 36Z" fill="#1e293b" stroke="#f8fafc" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- Ojos geométricos (acento ámbar) -->
+            <rect x="21" y="28" width="6.5" height="6.5" rx="1.5" fill="#f59e0b"/>
+            <rect x="36.5" y="28" width="6.5" height="6.5" rx="1.5" fill="#f59e0b"/>
+            <!-- Mandíbulas cerradas en ángulo recto -->
+            <path d="M24 44L30 54L32 50L34 54L40 44" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="font-extrabold tracking-tight text-lg text-white">Fuga <span class="text-brand-emerald">Hormiga</span></span>
+      </a>
+
+      <!-- CTA Navbar -->
+      <a href="https://wa.me/5492210000000?text=Hola!%20Quiero%20probar%20Fuga%20Hormiga%20por%207%20d%C3%ADas%20gratis." target="_blank" rel="noopener"
+         class="bg-brand-emerald hover:bg-brand-emeraldDark text-slate-950 font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl transition shadow-lg shadow-brand-emerald/15">
+        Probar 7 días gratis
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+    <section class="relative overflow-hidden pt-12 pb-14 sm:pt-20 sm:pb-20 px-4 sm:px-6">
+      <!-- Brillo sutil de fondo -->
+      <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[260px] bg-brand-emerald/10 blur-[100px] rounded-full"></div>
+
+      <div class="max-w-3xl mx-auto text-center relative">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          Control real de microgastos • Sin apps pesadas
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Frená el goteo diario que <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-rose-400">vacía tu sueldo</span> sin darte cuenta.
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Mandás cada gasto chico en <strong class="text-white">2 segundos</strong> (ej. <span class="font-mono bg-slate-800/90 text-emerald-300 px-2 py-0.5 rounded-md text-sm">"café 2500"</span>), el sistema lo ordena solo y todos los domingos recibís tu cierre semanal con <strong class="text-white">crítica constructiva</strong> y proyección a 30 días.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="https://wa.me/5492210000000?text=Hola!%20Quiero%20arrancar%20mis%207%20d%C3%ADas%20gratis%20en%20Fuga%20Hormiga." target="_blank" rel="noopener"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-emerald hover:bg-brand-emeraldDark text-slate-950 font-bold text-base px-7 py-3.5 rounded-2xl transition shadow-xl shadow-brand-emerald/20">
+            Empezar 7 días gratis por WhatsApp
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#calculadora"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-base px-6 py-3.5 rounded-2xl transition">
+            Calcular mi fuga ahora
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs sm:text-sm text-slate-400">
+          7 días gratis • Después <strong class="text-slate-200">$4.200/mes</strong> • Sin débitos sorpresa
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================
+         CALCULADORA Y CARGA RÁPIDA
+    ========================== -->
+    <section id="calculadora" class="py-10 sm:py-16 px-4 sm:px-6 bg-slate-900/40 border-y border-brand-border">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Calculadora y carga rápida de fugas</h2>
+          <p class="mt-2 text-slate-400 text-sm sm:text-base">Probá en vivo cuánto se te escapa al mes con tus compras diarias. No te pedimos datos ni registro.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Panel izquierdo: Selector rápido + Slider + Input -->
+          <div class="lg:col-span-7 bg-brand-card border border-brand-border rounded-3xl p-5 sm:p-7 shadow-xl">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">1. Elegí un gasto diario o escribí el tuyo</label>
+            <div id="category-buttons" class="flex flex-wrap gap-2 mb-4">
+              <button type="button" data-label="Café" data-price="2500" class="cat-btn bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition">☕ Café</button>
+              <button type="button" data-label="Kiosco / Alfajor" data-price="1500" class="cat-btn bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition">🍫 Kiosco / Alfajor</button>
+              <button type="button" data-label="Pan / Leche" data-price="2200" class="cat-btn bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition">🥖 Pan / Leche</button>
+              <button type="button" data-label="Gaseosa / Agua" data-price="2000" class="cat-btn bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition">🥤 Gaseosa / Agua</button>
+              <button type="button" data-label="Cigarros / Otros" data-price="3800" class="cat-btn bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition">🚬 Cigarros / Otros</button>
+              <button type="button" data-label="Delivery / Comida" data-price="8500" class="cat-btn bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition">🍔 Delivery / Comida</button>
+            </div>
+
+            <div class="mb-5">
+              <input id="item-name" type="text" value="Café" placeholder="Ej: Medialunas, estacionamiento, gaseosa..."
+                     class="w-full bg-slate-900 border border-slate-700 focus:border-brand-emerald focus:ring-1 focus:ring-brand-emerald rounded-xl px-4 py-2.5 text-white text-sm outline-none transition">
+            </div>
+
+            <!-- Monto con Input Numérico + Deslizador -->
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">2. Ajustá el monto rápido</label>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="relative flex-1">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                <input id="item-amount-input" type="number" min="100" max="50000" step="100" value="2500"
+                       class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 rounded-xl pl-8 pr-4 py-2.5 text-white text-lg font-bold outline-none transition">
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" data-add="500" class="quick-add bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-bold px-2.5 py-2.5 rounded-xl transition">+500</button>
+                <button type="button" data-add="1000" class="quick-add bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-bold px-2.5 py-2.5 rounded-xl transition">+1000</button>
+                <button type="button" data-add="2500" class="quick-add bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-bold px-2.5 py-2.5 rounded-xl transition">+2500</button>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <input id="item-amount-slider" type="range" min="100" max="15000" step="100" value="2500" class="fuga-slider">
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1.5 font-medium">
+                <span>$100</span>
+                <span>$5.000</span>
+                <span>$10.000</span>
+                <span>$15.000+</span>
+              </div>
+            </div>
+
+            <button id="add-item-btn" type="button"
+                    class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base py-3 rounded-xl transition shadow-lg shadow-amber-500/15 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              Fijar gasto diario
+            </button>
+
+            <!-- Lista de gastos fijados -->
+            <div class="mt-6 pt-5 border-t border-slate-800">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Gastos diarios fijados</span>
+                <button id="reset-btn" type="button" class="text-xs text-slate-400 hover:text-rose-400 transition">Reiniciar</button>
+              </div>
+              <ul id="items-list" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+                <!-- Se completa dinámicamente con JS -->
+              </ul>
+              <p id="empty-state" class="hidden text-center text-xs text-slate-500 py-4">Agregá un gasto arriba para ver tu fuga proyectada.</p>
+            </div>
+          </div>
+
+          <!-- Panel derecho: Medidor visual "Balde llenándose" + Proyecciones -->
+          <div class="lg:col-span-5 bg-gradient-to-b from-slate-900 to-brand-card border border-brand-border rounded-3xl p-5 sm:p-7 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold text-white uppercase tracking-wider">Medidor de fuga</h3>
+                <span id="leak-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25">Goteo activo</span>
+              </div>
+
+              <!-- Total diario -->
+              <div class="mb-5">
+                <p class="text-xs text-slate-400">Total diario fijado</p>
+                <p id="daily-total" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-0.5">$0</p>
+              </div>
+
+              <!-- Barra visual tipo "balde llenándose" -->
+              <div class="mb-6">
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-slate-400">Nivel del balde mensual</span>
+                  <span id="bucket-pct" class="font-bold text-amber-400">0%</span>
+                </div>
+                <div class="w-full h-5 bg-slate-800 rounded-full overflow-hidden border border-slate-700/80 p-0.5">
+                  <div id="bucket-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-500 ease-out" style="width: 0%;"></div>
+                </div>
+                <p id="bucket-hint" class="text-[11px] text-slate-500 mt-1.5">Referencia visual sobre $150.000/mes de goteo hormiga.</p>
+              </div>
+
+              <!-- Tarjetas de proyección -->
+              <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+                  <p class="text-[11px] text-slate-400 font-medium">Proyección 30 días</p>
+                  <p id="monthly-total" class="text-lg sm:text-xl font-extrabold text-amber-400 mt-1">$0</p>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+                  <p class="text-[11px] text-slate-400 font-medium">Proyección anual</p>
+                  <p id="yearly-total" class="text-lg sm:text-xl font-extrabold text-rose-400 mt-1">$0</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparación de valor con el pase de $4.200 -->
+            <div class="bg-brand-emerald/10 border border-brand-emerald/30 rounded-2xl p-4">
+              <p class="text-xs font-semibold text-brand-emerald uppercase tracking-wider mb-1">¿Se paga solo?</p>
+              <p id="roi-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Si frenás solo el 20% de esta fuga, recuperás <strong class="text-white">$0/mes</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         CÓMO FUNCIONA (3 PASOS)
+    ========================== -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Simple de verdad. 3 pasos.</h2>
+          <p class="mt-2 text-slate-400 text-sm sm:text-base">Sin formularios eternos ni planillas que abandonás al tercer día.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-brand-card border border-brand-border rounded-3xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-emerald/15 border border-brand-emerald/30 text-brand-emerald font-extrabold flex items-center justify-center mb-4">1</div>
+            <h3 class="text-lg font-bold text-white mb-2">Mandás tu gasto en 2 segundos</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Apenas comprás algo chico, tirás un mensaje corto como <span class="text-slate-200 font-mono bg-slate-800 px-1.5 py-0.5 rounded">"alfajor 1200"</span> o <span class="text-slate-200 font-mono bg-slate-800 px-1.5 py-0.5 rounded">"café 2500"</span>. Nada más.</p>
+          </div>
+
+          <div class="bg-brand-card border border-brand-border rounded-3xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-emerald/15 border border-brand-emerald/30 text-brand-emerald font-extrabold flex items-center justify-center mb-4">2</div>
+            <h3 class="text-lg font-bold text-white mb-2">Se ordena solo por rubro</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">El sistema separa automáticamente qué fue kiosco/impulso, qué fue alimento útil y cuántas veces repetiste compras chicas en la semana.</p>
+          </div>
+
+          <div class="bg-brand-card border border-brand-border rounded-3xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-emerald/15 border border-brand-emerald/30 text-brand-emerald font-extrabold flex items-center justify-center mb-4">3</div>
+            <h3 class="text-lg font-bold text-white mb-2">Cierre del domingo con crítica</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Cada domingo recibís un resumen claro con tu total semanal, la proyección a 30 días y una crítica constructiva directa para ajustar la semana siguiente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         EJEMPLO DE CIERRE DOMINICAL
+    ========================== -->
+    <section class="py-12 sm:py-16 px-4 sm:px-6 bg-slate-900/40 border-y border-brand-border">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Así llega tu cierre cada domingo</h2>
+          <p class="mt-2 text-slate-400 text-sm sm:text-base">Corto, honesto y al hueso. Para que veas el número real sin vueltas.</p>
+        </div>
+
+        <!-- Mockup estilo mensaje de WhatsApp -->
+        <div class="max-w-md mx-auto bg-[#0b141a] border border-slate-700/80 rounded-3xl overflow-hidden shadow-2xl">
+          <!-- Header chat -->
+          <div class="bg-[#202c33] px-4 py-3 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
+                <path d="M22 20L11 9M42 20L53 9" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+                <path d="M19 22L32 17L45 22L49 36L32 49L15 36Z" fill="#1e293b" stroke="#f8fafc" stroke-width="3.2" stroke-linejoin="round"/>
+                <rect x="21" y="28" width="6.5" height="6.5" rx="1.5" fill="#f59e0b"/>
+                <rect x="36.5" y="28" width="6.5" height="6.5" rx="1.5" fill="#f59e0b"/>
+                <path d="M24 44L30 54L32 50L34 54L40 44" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-100 leading-tight">Fuga Hormiga</p>
+              <p class="text-[11px] text-emerald-400">Cierre semanal • Domingo 20:00</p>
+            </div>
+          </div>
+
+          <!-- Burbuja de mensaje -->
+          <div class="p-4 sm:p-5">
+            <div class="bg-[#202c33] text-slate-100 rounded-2xl rounded-tl-sm p-4 text-xs sm:text-sm leading-relaxed shadow">
+              <p class="font-bold text-white mb-2">Martín — Cierre semanal</p>
+              <p class="text-slate-300">
+                <strong class="text-white">16 microgastos</strong> por <strong class="text-amber-400">$28.400</strong><br>
+                Proyección 30d: <strong class="text-rose-400">$121.700</strong><br>
+                Vs. semana anterior: <span class="text-rose-400 font-semibold">+24%</span>
+              </p>
+              <div class="my-3 h-px bg-slate-700/80"></div>
+              <p class="text-slate-200">
+                Tu mayor goteo está en <strong class="text-amber-300">Kiosco / Impulsos</strong> ($14.200 en 8 compras = $60.850 al mes). Si la semana que viene recortás solo la mitad, te ahorrás <strong class="text-emerald-400">$7.100</strong> en 7 días.
+              </p>
+              <p class="text-[10px] text-slate-400 text-right mt-2">20:00 ✓✓</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         PRECIO CLARO Y CTA FINAL
+    ========================== -->
+    <section id="precio" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-lg mx-auto">
+        <div class="bg-gradient-to-b from-slate-800/70 to-brand-card border border-brand-emerald/40 rounded-3xl p-7 sm:p-9 text-center shadow-2xl shadow-brand-emerald/10">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-emerald/15 text-brand-emerald text-xs font-bold uppercase tracking-wider mb-4">
+            Un único pase • Sin letra chica
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">$4.200 <span class="text-base font-medium text-slate-400">/ 30 días</span></h2>
+          <p class="text-xs text-slate-400 mt-1">Equivale a $140 por día — menos que un caramelo en el kiosco.</p>
+
+          <ul class="mt-6 space-y-3 text-left text-sm text-slate-200">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span><strong>7 días de prueba gratis</strong> antes de decidir si seguís.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Registro rápido de gastos y orden automático por rubro.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Cierre semanal todos los domingos con crítica constructiva.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Renovación consciente:</strong> sin contratos ni débitos automáticos sorpresa.</span>
+            </li>
+          </ul>
+
+          <a href="https://wa.me/5492210000000?text=Hola!%20Quiero%20empezar%20la%20prueba%20de%207%20d%C3%ADas%20gratis%20en%20Fuga%20Hormiga." target="_blank" rel="noopener"
+             class="mt-8 w-full inline-flex items-center justify-center gap-2 bg-brand-emerald hover:bg-brand-emeraldDark text-slate-950 font-bold text-base py-4 rounded-2xl transition shadow-lg shadow-brand-emerald/25">
+            Arrancar mis 7 días gratis
+          </a>
+          <p class="mt-3 text-[11px] text-slate-500">Te respondemos directo por WhatsApp para activarte en el acto.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER MINIMALISTA
+  ========================== -->
+  <footer class="border-t border-brand-border py-8 px-4 sm:px-6 bg-brand-bg">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
+          <path d="M22 20L11 9M42 20L53 9" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+          <path d="M19 22L32 17L45 22L49 36L32 49L15 36Z" fill="#1e293b" stroke="#f8fafc" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="21" y="28" width="6.5" height="6.5" rx="1.5" fill="#f59e0b"/>
+          <rect x="36.5" y="28" width="6.5" height="6.5" rx="1.5" fill="#f59e0b"/>
+          <path d="M24 44L30 54L32 50L34 54L40 44" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="font-bold text-sm text-slate-300">Fuga Hormiga</span>
+      </div>
+      <p class="text-xs text-slate-500 text-center sm:text-right">
+        Hecho en Argentina • Control simple de gastos diarios • © 2026
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================
+       LÓGICA DE LA CALCULADORA
+  ========================== -->
+  <script>
+    (function () {
+      const PASS_PRICE = 4200;
+      const BUCKET_REF = 150000; // Referencia visual para el 100% del balde mensual
+
+      const itemNameInput = document.getElementById('item-name');
+      const amountInput = document.getElementById('item-amount-input');
+      const amountSlider = document.getElementById('item-amount-slider');
+      const addItemBtn = document.getElementById('add-item-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const itemsList = document.getElementById('items-list');
+      const emptyState = document.getElementById('empty-state');
+
+      const dailyTotalEl = document.getElementById('daily-total');
+      const monthlyTotalEl = document.getElementById('monthly-total');
+      const yearlyTotalEl = document.getElementById('yearly-total');
+      const bucketBar = document.getElementById('bucket-bar');
+      const bucketPct = document.getElementById('bucket-pct');
+      const leakBadge = document.getElementById('leak-badge');
+      const roiText = document.getElementById('roi-text');
+
+      // Estado inicial con un ejemplo realista para que ya se vea vivo al abrir
+      let items = [
+        { id: 1, name: 'Café', amount: 2500 },
+        { id: 2, name: 'Kiosco / Alfajor', amount: 1500 }
+      ];
+
+      function formatARS(num) {
+        return '$' + Math.round(num).toLocaleString('es-AR');
+      }
+
+      // Sincronizar input numérico y range slider
+      amountSlider.addEventListener('input', function () {
+        amountInput.value = amountSlider.value;
+      });
+
+      amountInput.addEventListener('input', function () {
+        const val = Number(amountInput.value) || 0;
+        if (val <= 15000 && val >= 100) {
+          amountSlider.value = val;
+        }
+      });
+
+      // Botones rápidos de categoría
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const label = btn.getAttribute('data-label');
+          const price = Number(btn.getAttribute('data-price'));
+          itemNameInput.value = label;
+          amountInput.value = price;
+          amountSlider.value = Math.min(price, 15000);
+        });
+      });
+
+      // Botones de suma rápida (+500, +1000, +2500)
+      document.querySelectorAll('.quick-add').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const addVal = Number(btn.getAttribute('data-add'));
+          const next = (Number(amountInput.value) || 0) + addVal;
+          amountInput.value = next;
+          amountSlider.value = Math.min(next, 15000);
+        });
+      });
+
+      // Agregar / fijar gasto a la lista
+      addItemBtn.addEventListener('click', () => {
+        const name = itemNameInput.value.trim() || 'Gasto hormiga';
+        const amount = Math.max(0, Number(amountInput.value) || 0);
+        if (amount <= 0) return;
+
+        items.push({ id: Date.now(), name, amount });
+        render();
+      });
+
+      // Reiniciar simulación
+      resetBtn.addEventListener('click', () => {
+        items = [];
+        render();
+      });
+
+      // Quitar ítem individual
+      function removeItem(id) {
+        items = items.filter(item => item.id !== id);
+        render();
+      }
+
+      function render() {
+        itemsList.innerHTML = '';
+
+        if (items.length === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          items.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm';
+            li.innerHTML = `
+              <span class="text-slate-200 font-medium truncate pr-2">${item.name}</span>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-amber-400 font-bold">${formatARS(item.amount)}/día</span>
+                <button type="button" aria-label="Quitar" class="text-slate-500 hover:text-rose-400 font-bold text-base leading-none transition">&times;</button>
+              </div>
+            `;
+            li.querySelector('button').addEventListener('click', () => removeItem(item.id));
+            itemsList.appendChild(li);
+          });
+        }
+
+        const daily = items.reduce((acc, it) => acc + it.amount, 0);
+        const monthly = daily * 30;
+        const yearly = daily * 365;
+
+        dailyTotalEl.textContent = formatARS(daily);
+        monthlyTotalEl.textContent = formatARS(monthly);
+        yearlyTotalEl.textContent = formatARS(yearly);
+
+        // Balde llenándose
+        const pct = Math.min(100, Math.round((monthly / BUCKET_REF) * 100));
+        bucketBar.style.width = pct + '%';
+        bucketPct.textContent = pct + '%';
+
+        if (monthly === 0) {
+          leakBadge.textContent = 'Sin fuga';
+          leakBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25';
+        } else if (monthly < 60000) {
+          leakBadge.textContent = 'Goteo leve';
+          leakBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25';
+        } else if (monthly < 120000) {
+          leakBadge.textContent = 'Fuga activa';
+          leakBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/25';
+        } else {
+          leakBadge.textContent = 'Canilla abierta';
+          leakBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25';
+        }
+
+        // Comparación con el pase mensual de $4.200
+        const saved20 = monthly * 0.2;
+        if (monthly === 0) {
+          roiText.innerHTML = 'Agregá tus compras diarias para ver cuántas veces se paga solo el pase de <strong class="text-white">$4.200/mes</strong>.';
+        } else {
+          const times = (saved20 / PASS_PRICE).toFixed(1).replace('.0', '');
+          if (saved20 >= PASS_PRICE) {
+            roiText.innerHTML = `Frenando apenas el <strong>20%</strong> de esta fuga, recuperás <strong class="text-white">${formatARS(saved20)}/mes</strong>. El pase de $4.200 se paga solo <strong class="text-brand-emerald">${times} veces</strong>.`;
+          } else {
+            roiText.innerHTML = `Frenando el <strong>20%</strong> de esta fuga recuperás <strong class="text-white">${formatARS(saved20)}/mes</strong>. Y sumando los cierres semanales, suele aparecer más margen de ahorro.`;
+          }
+        }
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
