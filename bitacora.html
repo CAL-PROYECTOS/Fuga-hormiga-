@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitácora — Fuga Hormiga</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #d97706;
+      --ok: #10b981;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 64px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .brand small { display: block; color: var(--muted); font-weight: 500; font-size: 0.78rem; }
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+    }
+    .card {
+      background: rgba(17, 24, 39, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    h2 { font-size: 1.15rem; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; color: #e2e8f0; margin-bottom: 5px; font-weight: 600; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; width: 100%; }
+    .btn-primary:hover { background: var(--accent-2); color: #fff; }
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; cursor: pointer; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .stat-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: #fbbf24; margin-top: 2px; }
+    .stat-val.ok { color: var(--ok); }
+    .bar-wrap { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
+    .bar-bg { background: #0f172a; border-radius: 999px; height: 9px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { background: var(--accent); height: 100%; border-radius: 999px; }
+    .highlight {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      color: #fde68a;
+      margin-top: 10px;
+    }
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .tag-fuga { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .tag-nec { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .empty { color: var(--muted); font-size: 0.9rem; text-align: center; padding: 14px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1e293b" />
+          <circle cx="32" cy="22" r="9" fill="#f59e0b" />
+          <circle cx="32" cy="43" r="11" fill="#fbbf24" />
+          <path d="M24 17L14 9M40 17L50 9" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <div>
+          Fuga Hormiga — Bitácora
+          <small>Registro rápido y común denominador</small>
+        </div>
+      </div>
+      <a href="index.html" class="nav-link">← Volver al inicio</a>
+    </header>
+
+    <section class="card">
+      <h1>Cargar gasto rápido</h1>
+      <p class="sub">Elegí el bloque genérico y, si querés, aclarás el detalle abajo.</p>
+      <form id="formGasto">
+        <div class="row">
+          <div>
+            <label for="rubro">Rubro (bloque genérico)</label>
+            <select id="rubro" required>
+              <option value="Alimentación y almacén">Alimentación y almacén</option>
+              <option value="Bebidas y kiosco">Bebidas y kiosco</option>
+              <option value="Transporte y movilidad">Transporte y movilidad</option>
+              <option value="Ocio y entretenimiento">Ocio y entretenimiento</option>
+              <option value="Hábitos y consumo personal">Hábitos y consumo personal</option>
+              <option value="Delivery y comida afuera">Delivery y comida afuera</option>
+              <option value="Hogar, compras y servicios">Hogar, compras y servicios</option>
+              <option value="Otros / imprevistos">Otros / imprevistos</option>
+            </select>
+          </div>
+          <div>
+            <label for="monto">Monto (ARS)</label>
+            <input id="monto" type="number" min="1" step="50" placeholder="Ej: 2500" required />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="tipo">Tipo de gasto</label>
+            <select id="tipo">
+              <option value="fuga">Fuga / impulso (evitable)</option>
+              <option value="necesario">Necesario / planificado</option>
+            </select>
+          </div>
+          <div>
+            <label for="detalle">Detalle opcional (específico)</label>
+            <input id="detalle" type="text" maxlength="60" placeholder="Ej: café, nafta, cigarrillos, app..." />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Guardar gasto</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Común denominador</h2>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-label">Total registrado</div>
+          <div class="stat-val" id="totalGeneral">$0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Solo fugas / impulso</div>
+          <div class="stat-val" id="totalFugas">$0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Proyección fuga a 30 días</div>
+          <div class="stat-val ok" id="proyeccion">$0</div>
+        </div>
+      </div>
+
+      <div id="rubrosContainer"><div class="empty">Cargá tu primer gasto arriba para ver qué rubro se lleva la mayor parte.</div></div>
+      <div id="diagnostico" class="highlight" style="display:none;"></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-wa" id="btnWhatsApp">Enviar resumen por WhatsApp</button>
+        <button type="button" class="btn btn-secondary" id="btnLimpiar">Reiniciar semana</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Últimos movimientos</h2>
+      <div id="listaGastos"><div class="empty">Todavía no hay gastos cargados.</div></div>
+    </section>
+  </div>
+
+  <script>
+    const KEY = "fh_bitacora_v1";
+    const WA_PHONE = "5492215614921";
+    const fmt = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
+
+    let gastos = JSON.parse(localStorage.getItem(KEY) || "[]");
+
+    const form = document.getElementById("formGasto");
+    const totalGeneralEl = document.getElementById("totalGeneral");
+    const totalFugasEl = document.getElementById("totalFugas");
+    const proyeccionEl = document.getElementById("proyeccion");
+    const rubrosContainer = document.getElementById("rubrosContainer");
+    const diagnosticoEl = document.getElementById("diagnostico");
+    const listaEl = document.getElementById("listaGastos");
+
+    function guardar() {
+      localStorage.setItem(KEY, JSON.stringify(gastos));
+      render();
+    }
+
+    function render() {
+      const totalGeneral = gastos.reduce((a, g) => a + g.monto, 0);
+      const totalFugas = gastos.filter(g => g.tipo === "fuga").reduce((a, g) => a + g.monto, 0);
+
+      // Días transcurridos desde el primer gasto (mínimo 1 para proyectar a 30)
+      let dias = 1;
+      if (gastos.length > 0) {
+        const primero = Math.min(...gastos.map(g => g.ts));
+        dias = Math.max(1, Math.ceil((Date.now() - primero) / (1000 * 60 * 60 * 24)));
+      }
+      const proyeccion30 = gastos.length ? (totalFugas / dias) * 30 : 0;
+
+      totalGeneralEl.textContent = fmt(totalGeneral);
+      totalFugasEl.textContent = fmt(totalFugas);
+      proyeccionEl.textContent = fmt(proyeccion30);
+
+      if (gastos.length === 0) {
+        rubrosContainer.innerHTML = '<div class="empty">Cargá tu primer gasto arriba para ver qué rubro se lleva la mayor parte.</div>';
+        diagnosticoEl.style.display = "none";
+        listaEl.innerHTML = '<div class="empty">Todavía no hay gastos cargados.</div>';
+        return;
+      }
+
+      // Agrupar por rubro
+      const porRubro = {};
+      gastos.forEach(g => {
+        if (!porRubro[g.rubro]) porRubro[g.rubro] = { total: 0, count: 0, fuga: 0 };
+        porRubro[g.rubro].total += g.monto;
+        porRubro[g.rubro].count += 1;
+        if (g.tipo === "fuga") porRubro[g.rubro].fuga += g.monto;
+      });
+
+      const ordenados = Object.entries(porRubro).sort((a, b) => b[1].total - a[1].total);
+      rubrosContainer.innerHTML = ordenados.map(([nombre, data]) => {
+        const pct = totalGeneral ? Math.round((data.total / totalGeneral) * 100) : 0;
+        return `
+          <div class="bar-wrap">
+            <div class="bar-head">
+              <span><strong>${nombre}</strong> (${data.count} mov.)</span>
+              <span>${fmt(data.total)} · ${pct}%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const top = ordenados[0];
+      const topPct = totalGeneral ? Math.round((top[1].total / totalGeneral) * 100) : 0;
+      diagnosticoEl.style.display = "block";
+      diagnosticoEl.textContent = `Común denominador principal: "${top[0]}" concentra el ${topPct}% de tu gasto (${fmt(top[1].total)} en ${top[1].count} ${top[1].count === 1 ? "vez" : "veces"}).`;
+
+      listaEl.innerHTML = [...gastos].reverse().map(g => {
+        const fecha = new Date(g.ts).toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" });
+        const badge = g.tipo === "fuga"
+          ? '<span class="tag tag-fuga">Fuga</span>'
+          : '<span class="tag tag-nec">Necesario</span>';
+        return `
+          <div class="list-item">
+            <div>
+              <strong>${g.rubro}</strong> ${badge}
+              <div style="color:#94a3b8;font-size:0.82rem;">${fecha}${g.detalle ? " · " + g.detalle : ""}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <strong>${fmt(g.monto)}</strong>
+              <button class="btn-danger" onclick="borrar(${g.id})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function borrar(id) {
+      gastos = gastos.filter(g => g.id !== id);
+      guardar();
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rubro = document.getElementById("rubro").value;
+      const monto = Math.max(0, Number(document.getElementById("monto").value) || 0);
+      const tipo = document.getElementById("tipo").value;
+      const detalle = document.getElementById("detalle").value.trim();
+      if (!monto) return;
+
+      gastos.push({ id: Date.now(), ts: Date.now(), rubro, monto, tipo, detalle });
+      document.getElementById("monto").value = "";
+      document.getElementById("detalle").value = "";
+      guardar();
+    });
+
+    document.getElementById("btnLimpiar").addEventListener("click", () => {
+      if (confirm("¿Seguro que querés borrar todos los gastos cargados para empezar una semana nueva?")) {
+        gastos = [];
+        guardar();
+      }
+    });
+
+    document.getElementById("btnWhatsApp").addEventListener("click", () => {
+      if (!gastos.length) {
+        alert("Cargá al menos un gasto antes de enviar el resumen.");
+        return;
+      }
+      const total = gastos.reduce((a, g) => a + g.monto, 0);
+      const fugas = gastos.filter(g => g.tipo === "fuga").reduce((a, g) => a + g.monto, 0);
+      const porRubro = {};
+      gastos.forEach(g => { porRubro[g.rubro] = (porRubro[g.rubro] || 0) + g.monto; });
+      const top = Object.entries(porRubro).sort((a, b) => b[1] - a[1])[0];
+
+      const texto = `Hola César! Te paso mi cierre de Fuga Hormiga:%0A- Total: ${fmt(total)}%0A- Fugas/impulso: ${fmt(fugas)}%0A- Mayor rubro: ${top[0]} (${fmt(top[1])})%0A- Movimientos: ${gastos.length}`;
+      window.open(`https://wa.me/${WA_PHONE}?text=${texto}`, "_blank");
+    });
+
+    render();
+  </script>
+</body>
+</html>
