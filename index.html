@@ -68,7 +68,7 @@
     h1 { font-size: clamp(1.65rem, 4vw, 2.3rem); line-height: 1.15; margin-bottom: 10px; }
     h2 { font-size: 1.2rem; margin-bottom: 8px; }
     .sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
-    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -85,6 +85,26 @@
     .btn-primary:hover { background: var(--accent-2); color: #fff; }
     .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
     .btn-wa { background: #16a34a; color: #fff; }
+    .btn-locked {
+      background: rgba(30, 41, 59, 0.65);
+      color: #94a3b8;
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      cursor: not-allowed;
+      user-select: none;
+    }
+    .lock-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .lock-desc strong { display: block; color: #f8fafc; font-size: 0.95rem; margin-bottom: 4px; }
+    .lock-desc p { color: var(--muted); font-size: 0.87rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .mini {
       background: rgba(17, 24, 39, 0.92);
@@ -182,7 +202,7 @@
       <div class="badge">Simulador gratuito al instante · Bitácora paga $4.200 ARS/mes</div>
       <h1>Detectá las fugas hormiga antes de que se coman tu sueldo.</h1>
       <p class="sub">
-        Probá el <strong>simulador automático gratis</strong> acá abajo. Si querés cargar tus gastos diarios en 8 macro-rubros, ver el común denominador, proyectar a 30 días y dejar el ícono en tu celular, activá la <strong>Bitácora</strong> por $4.200/mes.
+        Probá el <strong>simulador automático gratis</strong> acá abajo. Si querés cargar tus gastos todos los días y ver un balance real de lo que se te va, activá la <strong>Bitácora</strong> por $4.200/mes.
       </p>
       <div class="cta-row">
         <a href="#simulador" class="btn btn-primary">Probar simulador gratis</a>
@@ -197,17 +217,17 @@
       </div>
       <div class="mini">
         <strong>2. Bitácora real ($4.200/mes)</strong>
-        <p>Registro por macro-rubro, común denominador, cierre por WhatsApp y acceso directo en pantalla.</p>
+        <p>Carga diaria, balance por rubros, proyección a 30 días y acceso directo en tu celular.</p>
       </div>
       <div class="mini">
         <strong>3. Privacidad clara</strong>
-        <p>No pedimos claves bancarias ni tokens. Vos mandás el comprobante y te habilitamos el enlace.</p>
+        <p>No pedimos claves bancarias. Pagás, mandás el comprobante y te enviamos tu enlace por WhatsApp.</p>
       </div>
     </div>
 
     <section class="card" id="simulador">
       <h2>Simulador gratuito (reflejo de múltiplos)</h2>
-      <p class="sub">Es una estimación rápida para tomar conciencia. No guarda historial ni calcula común denominador.</p>
+      <p class="sub">Es una estimación rápida para tomar conciencia. No guarda historial ni arma un balance real de tu mes.</p>
       <div class="row">
         <div>
           <label for="simMonto">Monto del gasto al paso (ARS)</label>
@@ -242,7 +262,7 @@
     <section class="card" id="cobro-autorizacion">
       <h2>Activar Bitácora Fuga Hormiga ($4.200 ARS/mes)</h2>
       <p class="sub">
-        Transferí al alias de abajo y enviá el comprobante por WhatsApp. Te respondemos con el enlace de <strong>bitacora.html</strong> y los pasos para dejarlo como app en tu inicio.
+        El simulador es gratis, pero <strong>sin pago no hay registro ni control diario</strong>. Transferí al alias, enviá el comprobante por WhatsApp y te habilitamos tu acceso.
       </p>
       <div class="alias-box">
         <div>
@@ -260,17 +280,31 @@
         >
           Enviar comprobante por WhatsApp
         </a>
-        <a href="bitacora.html" class="btn btn-secondary">Ya tengo acceso → Abrir Bitácora</a>
+      </div>
+      <div class="lock-row">
+        <button
+          type="button"
+          class="btn btn-locked"
+          disabled
+          aria-disabled="true"
+          title="Se habilita tras validar tu comprobante por WhatsApp"
+        >
+          Pagá y desbloqueá acceso a tu bitácora
+        </button>
+        <div class="lock-desc">
+          <strong>¿Qué es la bitácora?</strong>
+          <p>Es tu espacio de carga diaria para armar un balance múltiple de lo que gastás en el mes. Una vez que pagás y mandás el comprobante, te enviamos el enlace por WhatsApp.</p>
+        </div>
       </div>
       <p class="note">
         Renovación mensual por WhatsApp (+5492215614821). Si no se renueva el mes siguiente, se suspende la habilitación de la bitácora.
       </p>
     </section>
 
-    <section class="card" id="instalacion" >
+    <section class="card" id="instalacion">
       <h2>Dejá la Bitácora como acceso directo en tu celular</h2>
       <p class="sub">
-        Para no andar buscando el link en chats ni entrando a internet cada vez que cargás un gasto, dejá el ícono en tu pantalla de inicio cuando te habilitemos <code>bitacora.html</code>:
+        Cuando recibas tu enlace por WhatsApp, dejá el ícono en tu pantalla de inicio para cargar gastos de un toque:
       </p>
       <div class="install-grid">
         <div class="install-box">
