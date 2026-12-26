@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="es-AR" class="scroll-smooth">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fuga Hormiga — Frená el goteo diario que vacía tu sueldo</title>
-  <meta name="description" content="Sistema simple para registrar gastos hormiga en segundos por WhatsApp, detectar fugas y recibir cada domingo tu cierre semanal con crítica constructiva y proyección a 30 días." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ccircle cx='32' cy='24' r='9' fill='%23f59e0b'/%3E%3Ccircle cx='32' cy='42' r='11' fill='%23fbbf24'/%3E%3Cpath d='M25 18L16 10M39 18L48 10' stroke='%23f59e0b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>Fuga Hormiga — Frená el goteo</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -16,135 +14,153 @@
       --accent: #f59e0b;
       --accent-2: #d97706;
       --ok: #10b981;
-      --border: rgba(148, 163, 184, 0.18);
+      --border: rgba(148, 163, 184, 0.2);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.6;
-      padding: 24px 16px 64px;
+      line-height: 1.55;
+      padding: 20px 16px 72px;
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
+    .wrap { max-width: 820px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 36px;
+      margin-bottom: 24px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
     .brand small { display: block; color: var(--muted); font-weight: 500; font-size: 0.78rem; }
-    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
-    .nav-links a {
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
       color: var(--text);
       text-decoration: none;
-      font-size: 0.9rem;
-      padding: 8px 12px;
+      font-size: 0.85rem;
+      padding: 8px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.78);
+      font-weight: 600;
     }
-    .hero {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+    .hero, .card {
+      background: rgba(17, 24, 39, 0.95);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px;
-      margin-bottom: 24px;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
     }
     .badge {
       display: inline-block;
       background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
+      color: #fbbf24;
       border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
-    h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 14px; }
-    .lead { color: #cbd5e1; font-size: 1.05rem; max-width: 68ch; margin-bottom: 22px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: clamp(1.65rem, 4vw, 2.3rem); line-height: 1.15; margin-bottom: 10px; }
+    h2 { font-size: 1.2rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid transparent;
+      padding: 12px 18px;
+      border-radius: 11px;
+      font-weight: 800;
+      border: none;
       cursor: pointer;
-      font-size: 0.95rem;
+      text-decoration: none;
+      font-size: 0.93rem;
     }
     .btn-primary { background: var(--accent); color: #0f172a; }
     .btn-primary:hover { background: var(--accent-2); color: #fff; }
-    .btn-secondary { background: var(--card-2); color: var(--text); border-color: var(--border); }
-    .btn-copy {
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-left: 8px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-bottom: 24px; }
-    .card {
+    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .mini {
       background: rgba(17, 24, 39, 0.92);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 20px;
+      border-radius: 16px;
+      padding: 16px;
     }
-    h2 { font-size: 1.3rem; margin-bottom: 10px; }
-    p { color: #cbd5e1; margin-bottom: 12px; }
-    label { display: block; font-size: 0.9rem; color: #e2e8f0; margin-bottom: 6px; font-weight: 600; }
-    input {
+    .mini strong { display: block; margin-bottom: 4px; color: #fde68a; }
+    .mini p { color: var(--muted); font-size: 0.88rem; }
+    label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; color: #e2e8f0; }
+    input, select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: #0b1120;
       color: var(--text);
-      font-size: 1rem;
-      margin-bottom: 14px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
     }
-    .calc-result {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 16px;
-      padding: 18px;
-      margin-top: 8px;
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .sim-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+    .res-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
     }
-    .metric { font-size: 1.75rem; font-weight: 800; color: #fbbf24; }
-    ul { padding-left: 20px; color: #cbd5e1; }
-    li { margin-bottom: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: #f8fafc; width: 34%; }
-    td { color: #cbd5e1; }
-    .privacy-note {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
-      color: var(--muted);
+    .res-box small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .res-box strong { font-size: 1.25rem; color: #fbbf24; }
+    .res-box strong.ok { color: var(--ok); }
+    .alias-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #0b1120;
+      border: 1px dashed rgba(245, 158, 11, 0.55);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin: 12px 0 14px;
     }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
-    .ok-pill { color: var(--ok); font-weight: 700; }
+    .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+    .install-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .install-box h3 { font-size: 1rem; color: #fbbf24; margin-bottom: 6px; }
+    .install-box ol { padding-left: 18px; color: #e2e8f0; font-size: 0.9rem; }
+    .install-box li { margin-bottom: 5px; }
+    .note { color: var(--muted); font-size: 0.84rem; margin-top: 10px; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fde68a;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
+      z-index: 99;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div class="brand">
-        <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="#1e293b" />
           <circle cx="32" cy="22" r="9" fill="#f59e0b" />
           <circle cx="32" cy="43" r="11" fill="#fbbf24" />
@@ -152,135 +168,164 @@
         </svg>
         <div>
           Fuga Hormiga
-          <small>CAL-PROYECTOS · Argentina</small>
+          <small>Simulador gratis · Bitácora $4.200/mes</small>
         </div>
       </div>
-      <nav class="nav-links">
-        <a href="#calculadora">Calculadora</a>
-        <a href="#cobro-autorizacion">Activar prueba</a>
-        <a href="#planilla">Autorización</a>
-      </nav>
+      <div class="nav-actions">
+        <a href="#simulador" class="nav-link">Simulador gratis</a>
+        <a href="#instalacion" class="nav-link">Acceso directo</a>
+        <a href="#cobro-autorizacion" class="nav-link">Activar bitácora</a>
+      </div>
     </header>
 
     <section class="hero">
-      <span class="badge">7 días gratis · Después $4.200/mes</span>
+      <div class="badge">Simulador gratuito al instante · Bitácora paga $4.200 ARS/mes</div>
       <h1>Detectá las fugas hormiga antes de que se coman tu sueldo.</h1>
-      <p class="lead">
-        Probá Fuga Hormiga 7 días gratis y después $4.200/mes. Registrá tus gastos al paso en segundos por WhatsApp, detectá qué te está drenando el sueldo y recibí cada domingo tu cierre semanal con crítica constructiva y proyección a 30 días.
+      <p class="sub">
+        Probá el <strong>simulador automático gratis</strong> acá abajo. Si querés cargar tus gastos diarios en 8 macro-rubros, ver el común denominador, proyectar a 30 días y dejar el ícono en tu celular, activá la <strong>Bitácora</strong> por $4.200/mes.
       </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://wa.me/5492215614921?text=Hola%20C%C3%A9sar%2C%20quiero%20activar%20la%20prueba%20de%207%20d%C3%ADas%20de%20Fuga%20Hormiga." target="_blank" rel="noopener noreferrer">Empezar prueba por WhatsApp</a>
-        <a class="btn btn-secondary" href="https://mpago.la/2gCAaYm" target="_blank" rel="noopener noreferrer">Pagar en Mercado Pago</a>
+      <div class="cta-row">
+        <a href="#simulador" class="btn btn-primary">Probar simulador gratis</a>
+        <a href="#cobro-autorizacion" class="btn btn-secondary">Activar Bitácora ($4.200/mes)</a>
       </div>
     </section>
 
-    <div class="grid">
-      <div class="card">
-        <h2>Registro en segundos</h2>
-        <p>Anotás el café, kiosco, propina o envío al paso sin llenar planillas eternas durante la semana.</p>
+    <div class="grid-3">
+      <div class="mini">
+        <strong>1. Simulacro gratis</strong>
+        <p>Calculá múltiplos diarios, semanales y mensuales de un gasto al paso sin pagar nada.</p>
       </div>
-      <div class="card">
-        <h2>Cierre de los domingos</h2>
-        <p>Recibís un resumen claro con crítica constructiva sobre tus patrones de gasto y el impacto real a 30 días.</p>
+      <div class="mini">
+        <strong>2. Bitácora real ($4.200/mes)</strong>
+        <p>Registro por macro-rubro, común denominador, cierre por WhatsApp y acceso directo en pantalla.</p>
       </div>
-      <div class="card">
-        <h2>Sin accesos riesgosos</h2>
-        <p>No pedimos claves bancarias, tokens ni contraseñas. Vos decidís qué gastos informar.</p>
+      <div class="mini">
+        <strong>3. Privacidad clara</strong>
+        <p>No pedimos claves bancarias ni tokens. Vos mandás el comprobante y te habilitamos el enlace.</p>
       </div>
     </div>
 
-    <section id="calculadora" class="card">
-      <h2>Calculadora rápida de fuga a 30 días</h2>
-      <p>Ingresá tu gasto diario al paso estimado y la frecuencia semanal para ver cuánto se filtra en un mes.</p>
-      <label for="monto">Monto promedio por gasto (ARS)</label>
-      <input id="monto" type="number" min="0" step="100" value="2500" />
-      <label for="veces">Veces por semana</label>
-      <input id="veces" type="number" min="0" max="35" step="1" value="5" />
-      <div class="calc-result">
-        <div>Proyección estimada a 30 días:</div>
-        <div class="metric" id="resultado">$53.571 ARS</div>
-        <p id="detalle" style="margin-top: 6px; margin-bottom: 0;">Equivale a ~$12.500 por semana en microgastos.</p>
+    <section class="card" id="simulador">
+      <h2>Simulador gratuito (reflejo de múltiplos)</h2>
+      <p class="sub">Es una estimación rápida para tomar conciencia. No guarda historial ni calcula común denominador.</p>
+      <div class="row">
+        <div>
+          <label for="simMonto">Monto del gasto al paso (ARS)</label>
+          <input id="simMonto" type="number" min="1" step="1" value="2500" />
+        </div>
+        <div>
+          <label for="simFrecuencia">Veces por semana</label>
+          <select id="simFrecuencia">
+            <option value="3">3 veces / semana</option>
+            <option value="5" selected>5 veces / semana</option>
+            <option value="7">Todos los días (7)</option>
+            <option value="14">2 veces por día (14)</option>
+          </select>
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="res-box">
+          <small>Por semana</small>
+          <strong id="simSemanal">$0</strong>
+        </div>
+        <div class="res-box">
+          <small>Proyección 30 días</small>
+          <strong id="simMensual">$0</strong>
+        </div>
+        <div class="res-box">
+          <small>Impacto anual</small>
+          <strong class="ok" id="simAnual">$0</strong>
+        </div>
       </div>
     </section>
 
-    <section id="cobro-autorizacion" class="card">
-      <h2>Activá tu prueba de 7 días</h2>
-      <p>Probá Fuga Hormiga 7 días gratis y después $4.200/mes. Registrá tus gastos al paso en segundos por WhatsApp, detectá qué te está drenando el sueldo y recibí cada domingo tu cierre semanal con crítica constructiva y proyección a 30 días.</p>
-      <ul>
-        <li><strong>Titular:</strong> César Adrián Lafourcade</li>
-        <li>
-          <strong>Alias Mercado Pago:</strong>
-          <span class="ok-pill" id="fh-alias">romeo.353</span>
-          <button type="button" class="btn-copy" id="fh-btn-copiar" onclick="copiarAliasFH()">Copiar alias</button>
-        </li>
-        <li><strong>Correo de soporte:</strong> cesarlafourcade@hotmail.com</li>
-        <li><strong>WhatsApp directo:</strong> +5492215614921</li>
-      </ul>
-      <div class="actions" style="margin-top: 16px;">
-        <a class="btn btn-primary" href="https://mpago.la/2gCAaYm" target="_blank" rel="noopener noreferrer">Pagar / Activar en Mercado Pago</a>
-        <a class="btn btn-secondary" href="https://wa.me/5492215614921?text=Hola%20C%C3%A9sar%2C%20adjunto%20comprobante%20de%20Fuga%20Hormiga%20(alias%20romeo.353)." target="_blank" rel="noopener noreferrer">Enviar comprobante por WhatsApp</a>
+    <section class="card" id="cobro-autorizacion">
+      <h2>Activar Bitácora Fuga Hormiga ($4.200 ARS/mes)</h2>
+      <p class="sub">
+        Transferí al alias de abajo y enviá el comprobante por WhatsApp. Te respondemos con el enlace de <strong>bitacora.html</strong> y los pasos para dejarlo como app en tu inicio.
+      </p>
+      <div class="alias-box">
+        <div>
+          <div style="font-size:0.8rem;color:#94a3b8;">Alias de cobro · Titular: César Adrián Lafourcade</div>
+          <div style="font-size:1.15rem;font-weight:900;color:#fbbf24;">romeo.353</div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btnCopiarAlias">Copiar alias</button>
       </div>
-      <div class="privacy-note">
-        <strong>Privacidad y soporte:</strong> No publicamos DNI ni CBU completo en este sitio. Tu comprobante se usa únicamente para validar el acceso; si hubo pago duplicado o demora, escribinos por WhatsApp para resolverlo.
+      <div class="cta-row">
+        <a
+          class="btn btn-wa"
+          href="https://wa.me/5492215614921?text=Hola%20C%C3%A9sar!%20Te%20env%C3%ADo%20el%20comprobante%20de%20%244.200%20al%20alias%20romeo.353%20para%20activar%20la%20Bit%C3%A1cora%20de%20Fuga%20Hormiga."
+          target="_blank"
+          rel="noopener"
+        >
+          Enviar comprobante por WhatsApp
+        </a>
+        <a href="bitacora.html" class="btn btn-secondary">Ya tengo acceso → Abrir Bitácora</a>
       </div>
+      <p class="note">
+        Renovación mensual por WhatsApp (+5492215614921). Si no se renueva el mes siguiente, se suspende la habilitación de la bitácora.
+      </p>
     </section>
 
-    <section id="planilla" class="card">
-      <h2>Planilla de autorización por defecto</h2>
-      <p>Condiciones base del servicio para registro y seguimiento del usuario:</p>
-      <table>
-        <tr><th>Servicio</th><td>Fuga Hormiga — Registro de microgastos y cierre semanal</td></tr>
-        <tr><th>Titular / Responsable</th><td>César Adrián Lafourcade</td></tr>
-        <tr><th>Canal autorizado</th><td>WhatsApp (+5492215614921) y correo (cesarlafourcade@hotmail.com)</td></tr>
-        <tr><th>Medio de cobro</th><td>Mercado Pago (alias romeo.353 / https://mpago.la/2gCAaYm)</td></tr>
-        <tr><th>Prueba y tarifa</th><td>7 días corridos gratis; luego $4.200 ARS/mes previa confirmación</td></tr>
-        <tr><th>Alcance de datos</th><td>Montos, rubros, fechas y notas ingresadas por el usuario (sin claves ni movimientos bancarios; sin DNI ni CBU público)</td></tr>
-        <tr><th>Cierre y baja</th><td>Reporte semanal los domingos; cancelación a pedido sin penalidad</td></tr>
-      </table>
+    <section class="card" id="instalacion" >
+      <h2>Dejá la Bitácora como acceso directo en tu celular</h2>
+      <p class="sub">
+        Para no andar buscando el link en chats ni entrando a internet cada vez que cargás un gasto, dejá el ícono en tu pantalla de inicio cuando te habilitemos <code>bitacora.html</code>:
+      </p>
+      <div class="install-grid">
+        <div class="install-box">
+          <h3>Android (Google Chrome)</h3>
+          <ol>
+            <li>Abrí el enlace de la Bitácora que te mandamos por WhatsApp.</li>
+            <li>Tocá los <strong>tres puntos (⋮)</strong> arriba a la derecha.</li>
+            <li>Elegí <strong>Agregar a la pantalla principal</strong> (o <em>Instalar aplicación</em>).</li>
+            <li>Confirmá y usá el ícono directo como una app.</li>
+          </ol>
+        </div>
+        <div class="install-box">
+          <h3>iPhone (Safari)</h3>
+          <ol>
+            <li>Abrí el enlace de la Bitácora en <strong>Safari</strong>.</li>
+            <li>Tocá el botón <strong>Compartir</strong> (cuadrado con flecha).</li>
+            <li>Deslizá y elegí <strong>Agregar a inicio</strong>.</li>
+            <li>Tocá <strong>Agregar</strong> para fijar el acceso en tu pantalla.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="note">
+        Tip: los registros se guardan en el navegador de ese teléfono. Si cambiás de equipo o borrás datos del navegador, enviá tu cierre por WhatsApp antes.
+      </p>
     </section>
-
-    <footer>
-      Fuga Hormiga · Contacto: cesarlafourcade@hotmail.com · Alias: romeo.353
-    </footer>
   </div>
 
+  <div class="toast" id="toast">Alias copiado: romeo.353</div>
+
   <script>
-    const montoEl = document.getElementById("monto");
-    const vecesEl = document.getElementById("veces");
-    const resultadoEl = document.getElementById("resultado");
-    const detalleEl = document.getElementById("detalle");
+    const fmt = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
+    const montoEl = document.getElementById("simMonto");
+    const freqEl = document.getElementById("simFrecuencia");
 
-    function calcular() {
+    function calcSim() {
       const monto = Math.max(0, Number(montoEl.value) || 0);
-      const veces = Math.max(0, Number(vecesEl.value) || 0);
+      const veces = Math.max(0, Number(freqEl.value) || 0);
       const semanal = monto * veces;
-      const mensual = semanal * (30 / 7);
-      const fmt = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-      resultadoEl.textContent = `${fmt.format(mensual)} ARS`;
-      detalleEl.textContent = `Equivale a ~${fmt.format(semanal)} por semana en microgastos.`;
+      const mensual = semanal * 4.2857;
+      const anual = semanal * 52;
+      document.getElementById("simSemanal").textContent = fmt(semanal);
+      document.getElementById("simMensual").textContent = fmt(mensual);
+      document.getElementById("simAnual").textContent = fmt(anual);
     }
 
-    montoEl.addEventListener("input", calcular);
-    vecesEl.addEventListener("input", calcular);
-    calcular();
+    montoEl.addEventListener("input", calcSim);
+    freqEl.addEventListener("change", calcSim);
+    calcSim();
 
-    function copiarAliasFH() {
-      const alias = document.getElementById("fh-alias").textContent.trim();
-      const btn = document.getElementById("fh-btn-copiar");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(alias).then(() => {
-          const original = btn.textContent;
-          btn.textContent = "¡Copiado!";
-          btn.style.background = "#10b981";
-          btn.style.color = "#0f172a";
-          setTimeout(() => {
-            btn.textContent = original;
-            btn.style.background = "#0f172a";
-            btn.style.color = "#f8fafc";
-          }, 2000);
-        });
-      }
-    }
+    const toast = document.getElementById("toast");
+    document.getElementById("btnCopiarAlias").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("romeo.353"); } catch {}
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 2200);
+    });
   </script>
 </body>
 </html>
