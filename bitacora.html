@@ -137,6 +137,15 @@
   </style>
 </head>
 <body>
+  <div id="gate-acceso" style="max-width:460px;margin:32px auto;padding:22px;border-radius:16px;background:#111827;color:#f8fafc;border:1px solid rgba(148,163,184,.25);font-family:system-ui,sans-serif;">
+  <h2 style="margin:0 0 8px;font-size:1.25rem;">Acceso a la Bitácora</h2>
+  <p style="margin:0 0 14px;color:#94a3b8;font-size:.92rem;">Ingresá el código que te enviamos por WhatsApp tras validar tu pago de $4.200/mes.</p>
+  <input id="input-codigo" type="text" placeholder="Ej: MARCOS-01" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid #334155;background:#0b1120;color:#fff;margin-bottom:10px;text-transform:uppercase;" />
+  <button id="btn-validar" type="button" style="width:100%;padding:12px;border-radius:10px;border:none;background:#f59e0b;color:#0f172a;font-weight:800;cursor:pointer;">Validar acceso</button>
+  <p id="estado-codigo" style="margin:12px 0 0;font-size:.9rem;color:#fbbf24;"></p>
+  <a id="btn-renovar-wa" href="https://wa.me/5492215614821?text=Hola%20C%C3%A9sar!%20Necesito%20renovar%20mi%20c%C3%B3digo%20de%20la%20Bit%C3%A1cora%20Fuga%20Hormiga." target="_blank" rel="noopener" style="display:none;margin-top:12px;text-align:center;padding:10px;border-radius:10px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700;">Renovar por WhatsApp</a>
+</div>
+<div id="app-bitacora" style="display:none;">
   <div class="wrap">
     <header>
       <div class="brand">
@@ -360,5 +369,47 @@
 
     render();
   </script>
+  </div>
+<script>
+  const API_ACCESOS_URL = "https://script.google.com/macros/s/AKfycbx7TueynjecHUnsX2HJs8E4TZKpPpox-eo_IItPXxBMJGJaSfzpb3GCiRD3OMyIee46NQ/exec";
+  const STORAGE_KEY = "fh_codigo_validado";
+  const gateEl = document.getElementById("gate-acceso");
+  const appEl = document.getElementById("app-bitacora");
+  const inputEl = document.getElementById("input-codigo");
+  const btnEl = document.getElementById("btn-validar");
+  const msgEl = document.getElementById("estado-codigo");
+  const waEl = document.getElementById("btn-renovar-wa");
+
+  async function validarCodigo(codigo, silencioso = false) {
+    const limpio = String(codigo || "").trim().toUpperCase();
+    if (!limpio) { if (!silencioso) msgEl.textContent = "Escribí tu código de acceso."; return; }
+    btnEl.disabled = true;
+    if (!silencioso) msgEl.textContent = "Verificando suscripción...";
+    waEl.style.display = "none";
+    try {
+      const res = await fetch(`${API_ACCESOS_URL}?codigo=${encodeURIComponent(limpio)}`, { cache: "no-store" });
+      const data = await res.json();
+      if (data && data.ok) {
+        localStorage.setItem(STORAGE_KEY, limpio);
+        gateEl.style.display = "none";
+        appEl.style.display = "block";
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+        gateEl.style.display = "block";
+        appEl.style.display = "none";
+        msgEl.textContent = data && data.motivo === "VENCIDO" ? "Tu suscripción está vencida. Renová por WhatsApp." : "Código no habilitado o suspendido.";
+        waEl.style.display = "block";
+      }
+    } catch {
+      if (!silencioso) msgEl.textContent = "No se pudo consultar el servidor ahora. Reintentá.";
+    } finally {
+      btnEl.disabled = false;
+    }
+  }
+  btnEl.addEventListener("click", () => validarCodigo(inputEl.value, false));
+  inputEl.addEventListener("keydown", (e) => { if (e.key === "Enter") validarCodigo(inputEl.value, false); });
+  const guardado = localStorage.getItem(STORAGE_KEY);
+  if (guardado) { inputEl.value = guardado; validarCodigo(guardado, true); }
+</script>
 </body>
 </html>
